@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หลักสูตรวิศวกรรมอาหาร ระดับบัณฑิตศึกษา | Food Engineering Graduate Program</title>
+<meta name="description" content="หลักสูตรวิศวกรรมศาสตรมหาบัณฑิตและวิศวกรรมศาสตรดุษฎีบัณฑิต สาขาวิชาวิศวกรรมอาหาร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --burgundy-900:#3e0a1a;
+    --burgundy-800:#5a0f26;
+    --burgundy-700:#6e1630;
+    --burgundy-600:#800020;
+    --burgundy-500:#9b2242;
+    --burgundy-100:#f5e4e9;
+    --burgundy-50:#fbf2f5;
+    --ink:#2a1a1f;
+    --muted:#6b5a60;
+    --line:#ead6dc;
+    --white:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px -12px rgba(90,15,38,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Sarabun',system-ui,sans-serif;
+    color:var(--ink);
+    line-height:1.75;
+    font-size:17px;
+    min-height:100vh;
+    /* พื้นหลังไล่ระดับ เบอร์กันดี → ขาว */
+    background-color:#fff;
+    background-image:linear-gradient(180deg,
+      var(--burgundy-800) 0,
+      var(--burgundy-600) 640px,
+      #a8445f 1000px,
+      #dba7b6 1450px,
+      #f8eaee 1950px,
+      #ffffff 2600px);
+    background-repeat:no-repeat;
+  }
+  h1,h2,h3{font-family:'Noto Serif Thai','Sarabun',serif;line-height:1.35}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(62,10,26,.82);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--burgundy-600);font-weight:700;font-size:15px}
+  .nav-links{display:flex;gap:4px;list-style:none;overflow-x:auto}
+  .nav-links a{color:rgba(255,255,255,.85);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;white-space:nowrap;transition:.2s}
+  .nav-links a:hover{background:rgba(255,255,255,.14);color:#fff}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  header.hero{color:#fff;padding:96px 0 80px;text-align:center}
+  .eyebrow{display:inline-block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);padding:6px 16px;border-radius:999px;margin-bottom:24px}
+  .hero h1{font-size:clamp(30px,5vw,54px);font-weight:700;margin-bottom:12px}
+  .hero .en{font-size:clamp(17px,2vw,22px);opacity:.9;font-weight:300;margin-bottom:36px}
+  .degree-switch{display:inline-flex;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px;gap:6px}
+  .degree-switch button{font:inherit;font-size:16px;font-weight:600;border:0;cursor:pointer;padding:12px 28px;border-radius:999px;background:transparent;color:#fff;transition:.25s}
+  .degree-switch button.active{background:#fff;color:var(--burgundy-700);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:56px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:22px;backdrop-filter:blur(6px)}
+  .stat b{display:block;font-size:34px;font-family:'Noto Serif Thai',serif;line-height:1.2}
+  .stat span{font-size:15px;opacity:.9}
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0}
+  .card-sheet{background:rgba(255,255,255,.94);border-radius:28px;box-shadow:var(--shadow);padding:56px clamp(20px,5vw,56px);margin-bottom:40px}
+  .sec-head{margin-bottom:36px}
+  .sec-head .tag{color:var(--burgundy-600);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);color:var(--burgundy-800);margin-top:4px}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:720px}
+
+  .objectives{list-style:none;display:grid;gap:14px;counter-reset:obj}
+  .objectives li{counter-increment:obj;display:flex;gap:18px;align-items:flex-start;padding:18px 22px;border-radius:14px;background:var(--burgundy-50);border:1px solid var(--line)}
+  .objectives li::before{content:counter(obj);flex:none;width:36px;height:36px;border-radius:50%;background:var(--burgundy-600);color:#fff;display:grid;place-items:center;font-weight:700}
+
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .plan{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff;display:flex;flex-direction:column;transition:.25s}
+  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--burgundy-500)}
+  .plan .badge{align-self:flex-start;background:var(--burgundy-100);color:var(--burgundy-700);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  .plan h3{font-size:21px;color:var(--burgundy-800);margin-bottom:10px}
+  .plan p{color:var(--muted);font-size:15.5px;margin-bottom:18px;flex:1}
+  .credit-table{width:100%;border-collapse:collapse;font-size:15px}
+  .credit-table td{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .credit-table td:last-child{text-align:right;font-weight:600;color:var(--burgundy-700);white-space:nowrap}
+  .credit-table tr.total td{border-bottom:0;border-top:2px solid var(--burgundy-600);font-weight:700;font-size:16px;padding-top:12px}
+  .note{font-size:14.5px;color:var(--muted);margin-top:22px;padding:14px 18px;border-left:4px solid var(--burgundy-500);background:var(--burgundy-50);border-radius:0 10px 10px 0}
+
+  /* tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .tabs button{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--burgundy-700);transition:.2s}
+  .tabs button:hover{border-color:var(--burgundy-500)}
+  .tabs button.active{background:var(--burgundy-600);color:#fff;border-color:var(--burgundy-600)}
+
+  .search{width:100%;max-width:420px;font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);margin-bottom:24px;outline:none}
+  .search:focus{border-color:var(--burgundy-500);box-shadow:0 0 0 4px var(--burgundy-100)}
+
+  .group{margin-bottom:34px}
+  .group-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px;color:var(--burgundy-800);border-bottom:2px solid var(--burgundy-100);padding-bottom:8px;margin-bottom:6px}
+  .group-title small{font-family:'Sarabun',sans-serif;font-size:15px;color:var(--burgundy-600);font-weight:600;white-space:nowrap}
+  .subgroup{font-weight:600;color:var(--burgundy-600);margin:18px 0 4px;font-size:15.5px}
+  .course{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:12px 4px;border-bottom:1px solid #f2e6ea;align-items:center}
+  .course:hover{background:var(--burgundy-50)}
+  .course .code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--burgundy-700);font-weight:600}
+  .course .th{font-weight:500}
+  .course .en{font-size:14px;color:var(--muted);line-height:1.4}
+  .course .cr{text-align:right;white-space:nowrap}
+  .course .cr b{display:block;color:var(--burgundy-700)}
+  .course .cr span{font-size:13px;color:var(--muted)}
+  .group-note{font-size:14px;color:var(--muted);margin-top:10px}
+
+  /* PLO */
+  .plo-grid{display:grid;gap:14px}
+  .plo{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .plo .num{font-family:'Noto Serif Thai',serif;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--burgundy-600),var(--burgundy-500));border-radius:12px;height:52px;display:grid;place-items:center}
+  .plo .meta{text-align:right;font-size:13.5px;white-space:nowrap}
+  .plo .meta .lvl{display:inline-block;background:var(--burgundy-100);color:var(--burgundy-700);font-weight:700;padding:2px 10px;border-radius:6px;margin-bottom:4px}
+  .plo .meta div{color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted);margin-top:18px}
+  .legend b{color:var(--burgundy-700)}
+
+  /* PhD */
+  .placeholder{border:2px dashed var(--burgundy-500);border-radius:var(--radius);padding:40px;text-align:center;background:var(--burgundy-50)}
+  .placeholder h3{color:var(--burgundy-800);font-size:22px;margin-bottom:8px}
+  .placeholder p{color:var(--muted)}
+
+  /* footer */
+  footer{background:var(--burgundy-900);color:rgba(255,255,255,.85);padding:48px 0 32px;margin-top:40px}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+  footer h4{color:#fff;font-size:17px;margin-bottom:10px}
+  footer p,footer li{font-size:15px}
+  footer ul{list-style:none}
+  footer .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:20px;font-size:14px;opacity:.7;text-align:center}
+
+  .hidden{display:none!important}
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  @media (max-width:760px){
+    .menu-btn{display:block}
+    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--burgundy-900);padding:12px}
+    .nav-links.open{display:flex}
+    .stats{grid-template-columns:1fr 1fr;gap:12px}
+    .stat{padding:16px}
+    .stat b{font-size:28px}
+    .degree-switch button{padding:10px 18px;font-size:15px}
+    .course{grid-template-columns:1fr auto}
+    .course .code{grid-column:1/-1}
+    .plo{grid-template-columns:48px 1fr}
+    .plo .meta{grid-column:2;text-align:left}
+    .card-sheet{border-radius:20px}
+    header.hero{padding:64px 0 56px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="brand-mark">FE</span>วิศวกรรมอาหาร บัณฑิตศึกษา</a>
+    <button class="menu-btn" aria-label="เมนู" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">เกี่ยวกับหลักสูตร</a></li>
+      <li><a href="#plans">แผนการศึกษา</a></li>
+      <li><a href="#courses">รายวิชา</a></li>
+      <li><a href="#plo">ผลลัพธ์การเรียนรู้</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Graduate Program · Food Engineering</span>
+    <h1 id="heroTitle">หลักสูตรวิศวกรรมศาสตรมหาบัณฑิต<br>สาขาวิชาวิศวกรรมอาหาร</h1>
+    <p class="en" id="heroEn">Master of Engineering Program in Food Engineering</p>
+    <div class="degree-switch" role="tablist">
+      <button class="active" data-degree="master">ปริญญาโท (M.Eng.)</button>
+      <button data-degree="phd">ปริญญาเอก (Ph.D.)</button>
+    </div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= MASTER ================= -->
+  <div id="master" class="degree fade">
+
+    <section class="card-sheet" id="about">
+      <div class="sec-head">
+        <span class="tag">Program Objectives</span>
+        <h2>วัตถุประสงค์ของหลักสูตร</h2>
+      </div>
+      <ol class="objectives" id="objectives"></ol>
+    </section>
+
+    <section class="card-sheet" id="plans">
+      <div class="sec-head">
+        <span class="tag">Study Plans & Structure</span>
+        <h2>แผนการศึกษาและโครงสร้างหลักสูตร</h2>
+        <p>แบ่งการศึกษาออกเป็น 3 แผน จำนวนหน่วยกิตตลอดหลักสูตร 36 หน่วยกิตเท่ากันทุกแผน</p>
+      </div>
+      <div class="plans" id="planCards"></div>
+      <p class="note">ทั้งนี้ ไม่รวมหน่วยกิตจากรายวิชาเสริมพื้นฐานสำหรับนักศึกษาที่จำเป็นต้องเรียนเพื่อปรับพื้นฐานเพิ่มเติม ส่วนวิชาเอกเลือกสามารถเลือกเรียนรายวิชาระดับบัณฑิตศึกษาได้ทั้งในและนอกสาขาวิชา ซึ่งให้อยู่ในดุลยพินิจของอาจารย์ผู้รับผิดชอบหลักสูตร</p>
+    </section>
+
+    <section class="card-sheet" id="courses">
+      <div class="sec-head">
+        <span class="tag">Courses</span>
+        <h2>รายวิชาในหลักสูตร</h2>
+        <p>เลือกแผนการศึกษาเพื่อดูรายวิชา · หน่วยกิต (บรรยาย-ปฏิบัติ-ศึกษาด้วยตนเอง)</p>
+      </div>
+      <div class="tabs" id="courseTabs"></div>
+      <input class="search" id="courseSearch" type="search" placeholder="ค้นหารายวิชา / รหัสวิชา / ชื่อภาษาอังกฤษ…">
+      <div id="courseList"></div>
+    </section>
+
+    <section class="card-sheet" id="plo">
+      <div class="sec-head">
+        <span class="tag">Program Learning Outcomes</span>
+        <h2>ผลลัพธ์การเรียนรู้ของหลักสูตร (PLOs)</h2>
+        <p>ประกอบด้วยผลลัพธ์การเรียนรู้ 5 ข้อ โดยแผน 1 และแผน 2 มีข้อแตกต่างกันตามลักษณะแผนการเรียน</p>
+      </div>
+      <div class="tabs" id="ploTabs">
+        <button class="active" data-plo="p1">แผน 1 แบบวิชาการ</button>
+        <button data-plo="p2">แผน 2 แบบวิชาชีพ</button>
+      </div>
+      <div class="plo-grid" id="ploList"></div>
+      <div class="legend">
+        <span><b>Ap</b> = Applying</span><span><b>An</b> = Analyzing</span><span><b>E</b> = Evaluating</span>
+        <span><b>Pre</b> = Precision (ทักษะ)</span><span><b>Val</b> = Valuing (จริยธรรม/ลักษณะบุคคล)</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= PHD ================= -->
+  <div id="phd" class="degree hidden">
+    <section class="card-sheet">
+      <div class="sec-head">
+        <span class="tag">Doctor of Philosophy</span>
+        <h2>หลักสูตรปรัชญาดุษฎีบัณฑิต สาขาวิชาวิศวกรรมอาหาร</h2>
+        <p>Doctor of Philosophy Program in Food Engineering</p>
+      </div>
+      <div class="placeholder">
+        <h3>อยู่ระหว่างจัดเตรียมข้อมูล</h3>
+        <p>รายละเอียดวัตถุประสงค์ แผนการศึกษา โครงสร้างหลักสูตร รายวิชา และผลลัพธ์การเรียนรู้<br>ของหลักสูตรระดับปริญญาเอกจะเผยแพร่เร็ว ๆ นี้</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>สาขาวิชาวิศวกรรมอาหาร</h4>
+        <p>หลักสูตรระดับบัณฑิตศึกษา<br>ปริญญาโทและปริญญาเอก</p>
+      </div>
+      <div>
+        <h4>ติดต่อหลักสูตร</h4>
+        <ul>
+          <li>ที่อยู่: <!-- แก้ไข --> [ใส่ชื่อคณะ / มหาวิทยาลัย]</li>
+          <li>โทร: <!-- แก้ไข --> [ใส่เบอร์โทร]</li>
+          <li>อีเมล: <!-- แก้ไข --> [ใส่อีเมล]</li>
+        </ul>
+      </div>
+      <div>
+        <h4>ลิงก์ด่วน</h4>
+        <ul>
+          <li><a href="#plans">แผนการศึกษา</a></li>
+          <li><a href="#courses">รายวิชา</a></li>
+          <li><a href="#plo">ผลลัพธ์การเรียนรู้ (PLOs)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© <span id="yr"></span> หลักสูตรวิศวกรรมอาหาร ระดับบัณฑิตศึกษา</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ข้อมูลหลักสูตร — แก้ไขเนื้อหาได้ที่ส่วนนี้
+   ========================================================= */
+const OBJECTIVES = [
+  "เพื่อพัฒนามหาบัณฑิตให้มีองค์ความรู้ทางวิชาการและสามารถพัฒนานวัตกรรมด้านวิศวกรรมอาหารได้ด้วยตนเอง",
+  "เพื่อพัฒนามหาบัณฑิตให้เป็นนักปฏิบัติเชิงวิชาการ สามารถคิดวิเคราะห์และแก้ไขปัญหาด้านวิศวกรรมอาหารอย่างเป็นระบบ รวมทั้งผลิตผลงานวิจัยที่นำไปประยุกต์ใช้ประโยชน์ได้จริง",
+  "เพื่อพัฒนามหาบัณฑิตให้เป็นนักปฏิบัติเชิงวิชาชีพ สามารถคิดวิเคราะห์และแก้ไขปัญหาด้านอุตสาหกรรมอาหารอย่างเป็นระบบ รวมถึงการใช้ข้อมูลประกอบการตัดสินใจในการทำงานได้อย่างมีประสิทธิภาพ",
+  "เพื่อพัฒนามหาบัณฑิตให้มีความรู้เท่าทันความเปลี่ยนแปลงทางเทคโนโลยีและสภาวะการเปลี่ยนแปลงธรรมชาติ",
+  "เพื่อพัฒนามหาบัณฑิตให้มีคุณธรรม จริยธรรมด้านวิชาการและวิชาชีพ มีความรับผิดชอบต่อตนเองและสังคม"
+];
+
+const PLANS = [
+  { id:"p11", badge:"แผน 1.1 แบบวิชาการ", title:"วิทยานิพนธ์อย่างเดียว",
+    desc:"ทำเฉพาะวิทยานิพนธ์ไม่น้อยกว่า 36 หน่วยกิต เพื่อสร้างนักวิจัยที่สามารถสร้างสรรค์องค์ความรู้ใหม่ เรียนรายวิชาโดยไม่นับหน่วยกิต 7 หน่วยกิต และรายวิชาภาษาต่างประเทศตามเงื่อนไขของบัณฑิตศึกษา พร้อมเข้าร่วมกิจกรรมทางวิชาการที่หลักสูตรกำหนด",
+    rows:[["วิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต","(7)"],["วิทยานิพนธ์","36"]] },
+  { id:"p12", badge:"แผน 1.2 แบบวิชาการ", title:"ศึกษารายวิชาและทำวิทยานิพนธ์",
+    desc:"เน้นการศึกษารายวิชาและวิทยานิพนธ์ไม่น้อยกว่า 12 หน่วยกิต เพื่อสร้างนักวิจัยที่มีความพร้อมทั้งเนื้อหา วิธีการ และทักษะการวิจัยในสาขาวิชาเฉพาะ เรียนรายวิชาโดยไม่นับหน่วยกิต 7 หน่วยกิต และภาษาต่างประเทศตามเงื่อนไขของบัณฑิตศึกษา",
+    rows:[["วิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต","(7)"],["วิชาเอกบังคับ","12"],["วิชาเอกเลือก","12"],["วิทยานิพนธ์","12"]] },
+  { id:"p2", badge:"แผน 2 แบบวิชาชีพ", title:"ศึกษารายวิชาและการค้นคว้าอิสระ",
+    desc:"เน้นการศึกษารายวิชาและการค้นคว้าอิสระเชิงการประยุกต์ใช้ความรู้ในวิชาชีพ โดยไม่ต้องทำวิทยานิพนธ์ ค้นคว้าอิสระไม่น้อยกว่า 3 และไม่เกิน 6 หน่วยกิต เรียนรายวิชาโดยไม่นับหน่วยกิต 7 หน่วยกิต",
+    rows:[["วิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต","(7)"],["วิชาเอกบังคับ","24"],["วิชาเอกเลือก","6"],["การค้นคว้าอิสระ","6"]] }
+];
+
+// [รหัส, ชื่อไทย, ชื่ออังกฤษ, หน่วยกิต, (บ-ป-ศ)]
+const NONCREDIT = [
+  ["20404501","ระเบียบวิธีวิจัยในวิศวกรรมอาหาร","Research Methodology in Food Engineering","(3)","2-3-5"],
+  ["20404591","สัมมนา 1","Seminar 1","(1)","0-2-1"],
+  ["20404592","สัมมนา 2","Seminar 2","(1)","0-2-1"],
+  ["20404593","สัมมนา 3","Seminar 3","(1)","0-2-1"],
+  ["20404594","สัมมนา 4","Seminar 4","(1)","0-2-1"]
+];
+const NONCREDIT_NOTE = "( ) เป็นรายวิชาที่ไม่นับหน่วยกิต และมีการประเมินผลเป็นระบบ S หรือ U";
+
+const ELECTIVES = [
+  { sub:"กลุ่มวิชาทางกระบวนการทางอาหาร", items:[
+    ["20404521","สมบัติทางวิศวกรรมของอาหารและชีววัสดุ","Engineering Properties of Food and Biological Materials","3","2-3-5"],
+    ["20404522","กระบวนการแปรรูปและห่วงโซ่อุปทานของอาหารอินทรีย์","Organic Food Processing and Supply Chain","3","2-3-5"],
+    ["20404523","เทคโนโลยีคลื่นไมโครเวฟสำหรับงานวิศวกรรมอาหาร","Microwave Technology for Food Engineering","–",""],
+    ["20404524","จลนพลศาสตร์ของปฏิกิริยาในวิศวกรรมอาหาร","Reaction Kinetics in Food Engineering","3","2-3-5"],
+    ["20404525","เทคโนโลยีการหมักเชิงอุตสาหกรรม","Industrial Fermentation Technology","3","2-3-5"],
+    ["20404526","เทคโนโลยีการสกัดสารโภชนเภสัช","Extraction Technology for Nutraceutical","3","2-3-5"],
+    ["20404527","การหาสภาวะที่เหมาะสมในวิศวกรรมอาหาร","Optimization in Food Engineering","3","3-0-6"]
+  ]},
+  { sub:"กลุ่มวิชาทางเครื่องจักรกลอาหาร", items:[
+    ["20404531","การปรับอากาศและการทำความเย็นสำหรับผลิตภัณฑ์อาหาร","Air Condition and Refrigeration for Food Products","3","2-3-5"],
+    ["20404532","การออกแบบและควบคุมระบบเครื่องจักรกลอาหาร","Food Machinery Design and System Control","3","2-3-5"],
+    ["20404533","ระบบอัตโนมัติในอุตสาหกรรมอาหาร","Automation System in Food Industry","3","2-3-5"]
+  ]},
+  { sub:"กลุ่มวิชาทางการจัดการอาหารแบบปลอดภัย", items:[
+    ["20404541","สุขลักษณะในการออกแบบด้านวิศวกรรมอาหาร","Hygiene in Food Engineering Design","3","2-3-5"],
+    ["20404542","การจัดการโลจิสติกส์และห่วงโซ่อุปทานทางอาหาร","Logistics and Food Supply Chain Management","3","3-0-6"],
+    ["20404543","การผลิตและการจัดการเชิงนวัตกรรมอาหาร","Food Production and Innovation Management","3","3-0-6"]
+  ]},
+  { sub:"กลุ่มวิชาอื่น ๆ ทางวิศวกรรมอาหาร (กลุ่มวิชาทางนวัตกรรมอาหาร)", items:[
+    ["20404551","ระเบียบวิธีเชิงตัวเลขประยุกต์ในงานวิศวกรรมอาหาร","Applied Numerical Methods in Food Engineering","3","3-0-6"],
+    ["20404552","หัวข้อเฉพาะในวิศวกรรมอาหาร 1","Selected Topic in Food Engineering 1","3","2-3-5"],
+    ["20404553","หัวข้อเฉพาะในวิศวกรรมอาหาร 2","Selected Topic in Food Engineering 2","3","2-3-5"],
+    ["20404554","การประยุกต์ใช้โปรแกรมคอมพิวเตอร์ในวิศวกรรมอาหาร","Software Application in Food Engineering","3","2-3-5"],
+    ["20404555","การประยุกต์ใช้ปัญญาประดิษฐ์ในงานอุตสาหกรรมเกษตรและอาหาร","Application of Artificial Intelligence in Food and Agro-Industry","3","3-0-6"]
+  ]}
+];
+const ELECTIVE_NOTE = "ให้นักศึกษาเลือกเรียนวิชาเอกเลือกดังต่อไปนี้ โดยสามารถเลือกเรียนข้ามกลุ่มวิชาได้";
+
+const NONCOUNT_FOOTNOTE = "รายวิชาที่ไม่นับหน่วยกิตสะสมของหลักสูตร: (1) รายวิชาภาษาต่างประเทศตามเงื่อนไขของบัณฑิตศึกษา (2) รายวิชาที่ไม่ได้เป็นวิชาเอกบังคับหรือเอกเลือกตามความเห็นชอบของอาจารย์ผู้รับผิดชอบหลักสูตร เพื่อปรับความรู้พื้นฐาน (3) รายวิชาเสริมพื้นฐานสำหรับนักศึกษาที่จำเป็นต้องเรียนโดยไม่นับหน่วยกิต ตามความเห็นชอบของอาจารย์ผู้รับผิดชอบหลักสูตร";
+
+const COURSES = {
+  p11: { label:"แผน 1.1 วิทยานิพนธ์อย่างเดียว", groups:[
+    { title:"1) รายวิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต", credit:"(7) หน่วยกิต", items:NONCREDIT, note:NONCREDIT_NOTE },
+    { title:"2) วิทยานิพนธ์", credit:"36 หน่วยกิต", items:[
+      ["20404691","วิทยานิพนธ์ 1","Thesis 1","6","0-18-0"],
+      ["20404692","วิทยานิพนธ์ 2","Thesis 2","6","0-18-0"],
+      ["20404693","วิทยานิพนธ์ 3","Thesis 3","12","0-36-0"],
+      ["20404694","วิทยานิพนธ์ 4","Thesis 4","12","0-36-0"]
+    ], note:NONCOUNT_FOOTNOTE }
+  ]},
+  p12: { label:"แผน 1.2 รายวิชา + วิทยานิพนธ์", groups:[
+    { title:"1) รายวิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต", credit:"(7) หน่วยกิต", items:NONCREDIT, note:NONCREDIT_NOTE },
+    { title:"2) รายวิชาเอกบังคับ", credit:"12 หน่วยกิต", items:[
+      ["20404511","ปรากฏการณ์การถ่ายโอนในงานวิศวกรรมอาหาร","Transport Phenomena in Food Engineering","3","3-0-6"],
+      ["20404512","นวัตกรรมทางอาหารสู่ผู้ประกอบการใหม่","Food Innovation Towards Entrepreneurship Start Up","3","2-3-5"],
+      ["20404513","วิศวกรรมเพื่อโลกสีเขียวสำหรับโรงงานอุตสาหกรรมอาหาร","Green Engineering for Food-Industrial Plant","3","2-3-5"],
+      ["20404514","อุปกรณ์เครื่องมือสำหรับความปลอดภัยและการจัดการทางอาหาร","Instrumentation for Food Safety and Management","3","2-3-5"]
+    ]},
+    { title:"3) รายวิชาเอกเลือก", credit:"12 หน่วยกิต", sub:ELECTIVES, intro:ELECTIVE_NOTE },
+    { title:"4) วิทยานิพนธ์", credit:"12 หน่วยกิต", items:[
+      ["20404691","วิทยานิพนธ์ 1","Thesis 1","6","0-18-0"],
+      ["20404692","วิทยานิพนธ์ 2","Thesis 2","6","0-18-0"]
+    ], note:NONCOUNT_FOOTNOTE }
+  ]},
+  p2: { label:"แผน 2 แบบวิชาชีพ", groups:[
+    { title:"1) รายวิชาที่กำหนดให้เรียนโดยไม่นับหน่วยกิต", credit:"(7) หน่วยกิต", items:NONCREDIT, note:NONCREDIT_NOTE },
+    { title:"2) รายวิชาเอกบังคับ", credit:"24 หน่วยกิต", items:[
+      ["20404512","นวัตกรรมทางอาหารสู่ผู้ประกอบการใหม่","Food Innovation Towards Entrepreneurship Start Up","3","2-3-5"],
+      ["20404513","วิศวกรรมเพื่อโลกสีเขียวสำหรับโรงงานอุตสาหกรรมอาหาร","Green Engineering for Food-Industrial Plant","3","2-3-5"],
+      ["20404515","การศึกษาเชิงบูรณาการกับการทำงาน 1*","Cooperative and Work Integrated Education 1","6","0-18-0"],
+      ["20404516","การศึกษาเชิงบูรณาการกับการทำงาน 2*","Cooperative and Work Integrated Education 2","6","0-18-0"],
+      ["20404517","การศึกษาเชิงบูรณาการกับการทำงาน 3*","Cooperative and Work Integrated Education 3","6","0-18-0"]
+    ], note:"* รายวิชานับหน่วยกิต มีการประเมินผลเป็นระบบ S หรือ U" },
+    { title:"3) รายวิชาเอกเลือก", credit:"6 หน่วยกิต", sub:ELECTIVES, intro:ELECTIVE_NOTE },
+    { title:"4) การค้นคว้าอิสระ", credit:"6 หน่วยกิต", items:[
+      ["20404695","การค้นคว้าอิสระ","Independent Studies","6","0-18-0"]
+    ]}
+  ]}
+};
+
+// [ข้อความ, Specific/Generic, Level, ด้าน]
+const PLOS = {
+  p1:[
+    ["สามารถนำหลักจริยธรรมและความรับผิดชอบต่อสังคมมาใช้ในการทำวิจัยทางวิศวกรรมอาหาร","Specific LO","Val","จริยธรรม/ลักษณะบุคคล"],
+    ["สามารถวิเคราะห์ และแก้ไขปัญหาที่ซับซ้อนในงานวิศวกรรมอาหารด้วยเทคนิค วิทยาการ และเทคโนโลยีสมัยใหม่","Specific LO","An","ความรู้"],
+    ["สามารถสื่อสารองค์ความรู้ในการปฏิบัติงานด้วยทักษะการเขียนและการนำเสนอ","Generic LO","Pre","ทักษะ"],
+    ["สามารถประยุกต์ใช้ความรู้ทางด้านวิศวกรรมทำวิจัยในรูปแบบวิทยานิพนธ์ เพื่อการออกแบบงานด้านวิศวกรรมอาหาร และพัฒนานวัตกรรมทางวิศวกรรมอาหารด้วยหลักคิดเชิงวิพากษ์","Specific LO","Ap","ความรู้"],
+    ["สามารถใช้แนวคิดการจัดการ และหลักวิชาการทางวิศวกรรมอาหาร เพื่อเสริมการวิจัยและนวัตกรรมทางวิศวกรรมอาหารที่สอดคล้องกับหลักการพัฒนาที่ยั่งยืน (SDG)","Specific LO","E","ความรู้"]
+  ],
+  p2:[
+    ["สามารถนำหลักจริยธรรมและความรับผิดชอบต่อสังคมมาใช้ในงานวิชาชีพวิศวกรรมอาหาร","Specific LO","Val","จริยธรรม/ลักษณะบุคคล"],
+    ["สามารถวิเคราะห์ และแก้ไขปัญหาที่ซับซ้อนในงานอุตสาหกรรมอาหารด้วยเทคนิค วิทยาการ และเทคโนโลยีสมัยใหม่","Specific LO","An","ความรู้"],
+    ["สามารถสื่อสารองค์ความรู้ในการปฏิบัติงานด้วยทักษะการเขียนและการนำเสนอ","Generic LO","Pre","ทักษะ"],
+    ["สามารถประยุกต์ใช้ความรู้ทางด้านวิศวกรรมทำวิจัยในรูปแบบการค้นคว้าอิสระ เพื่อการพัฒนาและแก้ปัญหาทางวิศวกรรมอาหารด้วยหลักคิดเชิงวิพากษ์","Specific LO","Ap","ความรู้"],
+    ["สามารถใช้แนวคิดการจัดการ และการประกอบการในวิชาชีพวิศวกรรมอาหาร เพื่อเสริมการวิจัยทางวิศวกรรมอาหารที่สอดคล้องกับหลักการพัฒนาที่ยั่งยืน (SDG)","Specific LO","E","ความรู้"]
+  ]
+};
+
+const HERO = {
+  master:{ th:"หลักสูตรวิศวกรรมศาสตรมหาบัณฑิต<br>สาขาวิชาวิศวกรรมอาหาร", en:"Master of Engineering Program in Food Engineering",
+    stats:[["36","หน่วยกิตตลอดหลักสูตร"],["3","แผนการศึกษา"],["4","กลุ่มวิชาเอกเลือก"],["5","ผลลัพธ์การเรียนรู้ (PLOs)"]] },
+  phd:{ th:"หลักสูตรปรัชญาดุษฎีบัณฑิต<br>สาขาวิชาวิศวกรรมอาหาร", en:"Doctor of Philosophy Program in Food Engineering",
+    stats:[["Ph.D.","ระดับปริญญาเอก"],["—","รายละเอียดเร็ว ๆ นี้"]] }
+};
+
+/* ================= RENDER ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('#objectives').innerHTML = OBJECTIVES.map(o => `<li>${esc(o)}</li>`).join('');
+
+$('#planCards').innerHTML = PLANS.map(p => `
+  <article class="plan">
+    <span class="badge">${p.badge}</span>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <table class="credit-table">
+      ${p.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]} หน่วยกิต</td></tr>`).join('')}
+      <tr class="total"><td>รวม</td><td>36 หน่วยกิต</td></tr>
+    </table>
+  </article>`).join('');
+
+const courseRow = c => `
+  <div class="course" data-q="${esc((c[0]+' '+c[1]+' '+c[2]).toLowerCase())}">
+    <div class="code">${c[0]}</div>
+    <div><div class="th">${esc(c[1])}</div><div class="en">${esc(c[2])}</div></div>
+    <div class="cr"><b>${c[3]}</b><span>${c[4] ? '('+c[4]+')' : ''}</span></div>
+  </div>`;
+
+let currentPlan = 'p11';
+function renderCourses(){
+  const plan = COURSES[currentPlan];
+  $('#courseList').innerHTML = plan.groups.map(g => `
+    <div class="group fade">
+      <h3 class="group-title">${g.title}<small>${g.credit}</small></h3>
+      ${g.intro ? `<p class="group-note">${g.intro}</p>` : ''}
+      ${g.items ? g.items.map(courseRow).join('') : ''}
+      ${g.sub ? g.sub.map(s => `<div class="subwrap"><div class="subgroup">${s.sub}</div>${s.items.map(courseRow).join('')}</div>`).join('') : ''}
+      ${g.note ? `<p class="group-note">หมายเหตุ: ${g.note}</p>` : ''}
+    </div>`).join('');
+  filterCourses();
+}
+function filterCourses(){
+  const q = $('#courseSearch').value.trim().toLowerCase();
+  document.querySelectorAll('#courseList .course').forEach(el => el.classList.toggle('hidden', q && !el.dataset.q.includes(q)));
+  document.querySelectorAll('#courseList .subwrap, #courseList .group').forEach(el =>
+    el.classList.toggle('hidden', q && !el.querySelector('.course:not(.hidden)')));
+}
+$('#courseTabs').innerHTML = Object.entries(COURSES).map(([k,v],i) => `<button class="${i===0?'active':''}" data-plan="${k}">${v.label}</button>`).join('');
+$('#courseTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  currentPlan = b.dataset.plan;
+  document.querySelectorAll('#courseTabs button').forEach(x => x.classList.toggle('active', x===b));
+  renderCourses();
+});
+$('#courseSearch').addEventListener('input', filterCourses);
+renderCourses();
+
+function renderPLO(key){
+  $('#ploList').innerHTML = PLOS[key].map((p,i) => `
+    <div class="plo fade">
+      <div class="num">PLO ${i+1}</div>
+      <div>${esc(p[0])}</div>
+      <div class="meta"><span class="lvl">${p[2]}</span><div>${p[3]}</div><div>${p[1]}</div></div>
+    </div>`).join('');
+}
+$('#ploTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#ploTabs button').forEach(x => x.classList.toggle('active', x===b));
+  renderPLO(b.dataset.plo);
+});
+renderPLO('p1');
+
+function setDegree(d){
+  document.querySelectorAll('.degree-switch button').forEach(b => b.classList.toggle('active', b.dataset.degree===d));
+  document.querySelectorAll('.degree').forEach(el => el.classList.toggle('hidden', el.id!==d));
+  $('#'+d).classList.add('fade');
+  $('#heroTitle').innerHTML = HERO[d].th;
+  $('#heroEn').textContent = HERO[d].en;
+  $('#heroStats').innerHTML = HERO[d].stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  document.querySelectorAll('.nav-links a').forEach(a => a.parentElement.classList.toggle('hidden', d==='phd' && a.getAttribute('href')!=='#contact'));
+}
+document.querySelector('.degree-switch').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(b) setDegree(b.dataset.degree);
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => $('.nav-links').classList.remove('open')));
+setDegree(location.hash === '#phd' ? 'phd' : 'master');
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
