@@ -10,19 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --burgundy-900:#3e0a1a;
-    --burgundy-800:#5a0f26;
-    --burgundy-700:#6e1630;
-    --burgundy-600:#800020;
-    --burgundy-500:#9b2242;
-    --burgundy-100:#f5e4e9;
-    --burgundy-50:#fbf2f5;
+    --burgundy-900:#3a0c0a;
+    --burgundy-800:#561412;
+    --burgundy-700:#6b1a17;
+    --burgundy-600:#7f1d1a;
+    --burgundy-500:#9c2b26;
+    --burgundy-100:#f6e4e2;
+    --burgundy-50:#fbf3f2;
     --ink:#2a1a1f;
     --muted:#6b5a60;
-    --line:#ead6dc;
+    --line:#ebd8d5;
     --white:#ffffff;
     --radius:16px;
-    --shadow:0 10px 30px -12px rgba(90,15,38,.25);
+    --shadow:0 10px 30px -12px rgba(86,20,18,.25);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -32,14 +32,14 @@
     line-height:1.75;
     font-size:17px;
     min-height:100vh;
-    /* พื้นหลังไล่ระดับ เบอร์กันดี → ขาว */
+    /* พื้นหลังไล่ระดับ สีเลือดหมู → ขาว */
     background-color:#fff;
     background-image:linear-gradient(180deg,
       var(--burgundy-800) 0,
       var(--burgundy-600) 640px,
-      #a8445f 1000px,
-      #dba7b6 1450px,
-      #f8eaee 1950px,
+      #a5463f 1000px,
+      #dcaaa4 1450px,
+      #f9ecea 1950px,
       #ffffff 2600px);
     background-repeat:no-repeat;
   }
@@ -50,7 +50,7 @@
   /* ---------- Nav ---------- */
   nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(62,10,26,.82);
+    background:rgba(58,12,10,.85);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid rgba(255,255,255,.12);
   }
@@ -113,7 +113,7 @@
   .group-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px;color:var(--burgundy-800);border-bottom:2px solid var(--burgundy-100);padding-bottom:8px;margin-bottom:6px}
   .group-title small{font-family:'Sarabun',sans-serif;font-size:15px;color:var(--burgundy-600);font-weight:600;white-space:nowrap}
   .subgroup{font-weight:600;color:var(--burgundy-600);margin:18px 0 4px;font-size:15.5px}
-  .course{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:12px 4px;border-bottom:1px solid #f2e6ea;align-items:center}
+  .course{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:12px 4px;border-bottom:1px solid #f3e7e5;align-items:center}
   .course:hover{background:var(--burgundy-50)}
   .course .code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--burgundy-700);font-weight:600}
   .course .th{font-weight:500}
